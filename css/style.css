@@ -19,7 +19,33 @@ body {
   height: 12px;
 }
 
-/* Meta: checkpoint do mínimo de R$ 16 mil (prioridade) */
+/* Meta: marcador discreto do mínimo (R$ 16 mil) */
+.meta-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.2rem;
+  padding: 0;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #6c757d;
+  vertical-align: middle;
+  background: #f8f9fa;
+  border: 1px solid #ced4da;
+  border-radius: 50%;
+  cursor: help;
+}
+
+.meta-info:hover,
+.meta-info:focus-visible {
+  color: #495057;
+  border-color: #adb5bd;
+  background: #e9ecef;
+}
+
 .meta-barra-wrap {
   position: relative;
 }
@@ -30,61 +56,37 @@ body {
 
 .meta-checkpoint-tick {
   position: absolute;
-  top: 0;
-  height: 12px;
-  left: 0;
+  top: -1px;
   width: 2px;
+  height: 14px;
   margin-left: -1px;
-  background-color: rgba(33, 37, 41, 0.45);
+  background-color: #495057;
   border-radius: 1px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
-  pointer-events: none;
-  z-index: 2;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+  z-index: 3;
 }
 
 .meta-checkpoint-tick.atingido {
-  background-color: #198754;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+  background-color: #146c43;
 }
 
 .meta-checkpoints {
   position: relative;
-  min-height: 1.5rem;
-  margin-top: 0.35rem;
-  font-size: 0.72rem;
+  min-height: 1rem;
+  margin-top: 0.2rem;
+  font-size: 0.65rem;
   line-height: 1.2;
+  color: #6c757d;
 }
 
 .meta-checkpoint-label {
   position: absolute;
   transform: translateX(-50%);
   white-space: nowrap;
-  color: var(--bs-secondary-color);
 }
 
-.meta-checkpoint-nome {
-  color: #495057;
-}
-
-.meta-checkpoint-label--minimo .meta-checkpoint-nome strong {
-  color: #212529;
-}
-
-.meta-checkpoint-status {
-  margin-left: 0.2rem;
-}
-
-.meta-checkpoint-status.atingido {
-  color: #198754;
-  font-weight: 600;
-}
-
-@media (max-width: 420px) {
-  .meta-checkpoint-label {
-    transform: translateX(-20%);
-    white-space: normal;
-    max-width: 11rem;
-  }
+.meta-checkpoint-label.atingido {
+  color: #146c43;
 }
 
 /* Destaques do texto ficam na cor normal, mesmo em parágrafo secundário */
