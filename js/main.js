@@ -88,16 +88,18 @@ function renderizarProgresso(meta) {
   const { total, percentual, falta } = calcularResumo(estado.doacoes, meta);
   const percentualNaBarra = Math.min(100, percentual);
   const minimoAtingido = total >= META_MINIMA;
+  const faltaMinimo = Math.max(0, META_MINIMA - total);
 
   definirTexto('#valor-atual', brl.format(total));
   definirTexto('#valor-meta', brl.format(meta));
   definirTexto('#percentual', `${percentualFmt.format(percentual)}%`);
-  if (meta > 0 && falta > 0) {
-    definirTexto('#valor-falta', ` · faltam ${brl.format(falta)}`);
-  } else if (meta > 0) {
-    definirTexto('#valor-falta', ' · atingida');
+
+  if (meta > 0 && total >= meta) {
+    definirTexto('#valor-falta', 'Meta total atingida');
+  } else if (faltaMinimo > 0) {
+    definirTexto('#valor-falta', `Faltam ${brl.format(faltaMinimo)} p/ o mínimo`);
   } else {
-    definirTexto('#valor-falta', '');
+    definirTexto('#valor-falta', `Faltam ${brl.format(falta)} p/ a meta total`);
   }
 
   const barra = $('#barra-meta');
@@ -105,24 +107,25 @@ function renderizarProgresso(meta) {
 
   if (barra) {
     barra.setAttribute('aria-valuenow', String(Math.round(percentualNaBarra)));
-    barra.setAttribute('aria-valuetext', `${brl.format(total)} arrecadados de ${brl.format(meta)}. Mínimo: ${brl.format(META_MINIMA)}.`);
+    barra.setAttribute('aria-valuetext', `${brl.format(total)} arrecadados de ${brl.format(meta)} (mínimo: ${brl.format(META_MINIMA)})`);
   }
   if (preenchimento) preenchimento.style.width = `${percentualNaBarra}%`;
 
-  renderizarCheckpointMinimo(meta, minimoAtingido);
+  renderizarCheckpointMinimo(total, meta, minimoAtingido, faltaMinimo);
 
   let status = '';
-  if (meta > 0 && falta <= 0) {
+  if (meta > 0 && total >= meta) {
     status = 'Meta total atingida. Obrigado a todo mundo que ajudou!';
   } else if (minimoAtingido) {
-    status = 'Mínimo de R$ 16 mil atingido.';
+    status = 'Mínimo de R$ 16 mil atingido — esse era o principal! Agora seguimos para completar a meta total.';
   }
   definirTexto('#progresso-status', status);
 }
 
-function renderizarCheckpointMinimo(meta, minimoAtingido) {
+function renderizarCheckpointMinimo(total, meta, minimoAtingido, faltaMinimo) {
   const tick = $('#checkpoint-minimo-tick');
   const label = $('#checkpoint-minimo-label');
+  const status = $('#checkpoint-minimo-status');
   if (!tick || !label) return;
 
   const mostrar = meta > 0 && META_MINIMA > 0 && META_MINIMA <= meta;
@@ -134,7 +137,11 @@ function renderizarCheckpointMinimo(meta, minimoAtingido) {
   tick.style.left = `${posicao}%`;
   label.style.left = `${posicao}%`;
   tick.classList.toggle('atingido', minimoAtingido);
-  label.classList.toggle('atingido', minimoAtingido);
+
+  if (status) {
+    status.textContent = minimoAtingido ? 'atingido' : `faltam ${brl.format(faltaMinimo)}`;
+    status.classList.toggle('atingido', minimoAtingido);
+  }
 }
 
 function renderizarDoadores() {
