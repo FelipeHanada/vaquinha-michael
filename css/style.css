@@ -19,6 +19,74 @@ body {
   height: 12px;
 }
 
+/* Meta: checkpoint do mínimo de R$ 16 mil (prioridade) */
+.meta-barra-wrap {
+  position: relative;
+}
+
+.meta-barra-wrap .progress {
+  border-radius: 999px;
+}
+
+.meta-checkpoint-tick {
+  position: absolute;
+  top: 0;
+  height: 12px;
+  left: 0;
+  width: 2px;
+  margin-left: -1px;
+  background-color: rgba(33, 37, 41, 0.45);
+  border-radius: 1px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.meta-checkpoint-tick.atingido {
+  background-color: #198754;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.meta-checkpoints {
+  position: relative;
+  min-height: 1.5rem;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.meta-checkpoint-label {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: var(--bs-secondary-color);
+}
+
+.meta-checkpoint-nome {
+  color: #495057;
+}
+
+.meta-checkpoint-label--minimo .meta-checkpoint-nome strong {
+  color: #212529;
+}
+
+.meta-checkpoint-status {
+  margin-left: 0.2rem;
+}
+
+.meta-checkpoint-status.atingido {
+  color: #198754;
+  font-weight: 600;
+}
+
+@media (max-width: 420px) {
+  .meta-checkpoint-label {
+    transform: translateX(-20%);
+    white-space: normal;
+    max-width: 11rem;
+  }
+}
+
 /* Destaques do texto ficam na cor normal, mesmo em parágrafo secundário */
 .text-secondary strong,
 .text-secondary a {
