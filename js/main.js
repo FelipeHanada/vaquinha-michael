@@ -139,7 +139,7 @@ function renderizarCheckpointMinimo(total, meta, minimoAtingido, faltaMinimo) {
   tick.classList.toggle('atingido', minimoAtingido);
 
   if (status) {
-    status.textContent = minimoAtingido ? 'atingido' : `faltam ${brl.format(faltaMinimo)}`;
+    status.textContent = minimoAtingido ? '(atingido)' : `(faltam ${brl.format(faltaMinimo)})`;
     status.classList.toggle('atingido', minimoAtingido);
   }
 }
